@@ -1,0 +1,30 @@
+rules:
+  - id: securegate-python-sqli-concat
+    patterns:
+      - pattern-either:
+          - pattern: $CONN.execute("..." + $VAR + ...)
+          - pattern: $CONN.execute(f"...{$VAR}...")
+    message: "Unsafe SQL query construction using string concatenation or f-string. Use parameterized queries."
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-89"
+      category: "SQL Injection"
+
+  - id: securegate-python-xss-htmlresponse
+    pattern: HTMLResponse(content=f"...{$VAR}...")
+    message: "Potential Reflected XSS: unescaped user input interpolated into HTMLResponse."
+    severity: ERROR
+    languages: [python]
+    metadata:
+      cwe: "CWE-79"
+      category: "Cross-Site Scripting (XSS)"
+
+  - id: securegate-python-insecure-cors
+    pattern: CORS_ALLOW_ORIGINS = ["*"]
+    message: "Insecure CORS configuration: wildcard origin '*' allows any domain."
+    severity: WARNING
+    languages: [python]
+    metadata:
+      cwe: "CWE-942"
+      category: "Insecure Configuration"

@@ -1,0 +1,31 @@
+# Core Web & API
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pydantic>=2.9.0
+pydantic-settings>=2.6.0
+sqlalchemy>=2.0.35
+python-dotenv>=1.0.1
+httpx>=0.27.2
+python-multipart>=0.0.12
+
+# CLI
+typer>=0.12.5
+rich>=13.9.2
+
+# Git & Reports
+gitpython>=3.1.43
+reportlab>=4.2.5
+
+# Security Scanners & Testing
+pytest>=8.3.3
+pip-audit>=2.7.3
+# Note: semgrep may require specific wheel/platform support on Windows; handled gracefully if unavailable
+semgrep>=1.95.0; sys_platform != "win32"
+
+# Optional Gemini SDK / REST via httpx
+google-genai>=0.8.0
+
+# Demo E-Commerce Auth
+passlib[bcrypt]>=1.7.4
+pyjwt>=2.9.0
+email-validator>=2.2.0

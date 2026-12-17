@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "securegate-ai"
+version = "0.1.0"
+description = "Autonomous Vulnerability Detection, Intelligent Code Repair & Security Verification System"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.115.0",
+    "uvicorn[standard]>=0.32.0",
+    "pydantic>=2.9.0",
+    "pydantic-settings>=2.6.0",
+    "sqlalchemy>=2.0.35",
+    "python-dotenv>=1.0.1",
+    "httpx>=0.27.2",
+    "typer>=0.12.5",
+    "rich>=13.9.2",
+    "gitpython>=3.1.43",
+    "reportlab>=4.2.5",
+    "pytest>=8.3.3",
+]
+
+[project.scripts]
+securegate = "securegate_engine.cli.main:app"
+
+[tool.setuptools.packages.find]
+include = ["securegate_engine*", "backend*"]
