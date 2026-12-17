@@ -6,13 +6,13 @@ import uuid
 
 from backend.app.database.db import SessionLocal
 from backend.app.models.db_models import ProjectRecord, ScanRecord
-from securegate_engine.config.settings import get_settings
-from securegate_engine.models.vulnerability import SecurityReport
-from securegate_engine.pipeline import run_scan_pipeline
+from drsql_engine.config.settings import get_settings
+from drsql_engine.models.vulnerability import SecurityReport
+from drsql_engine.pipeline import run_scan_pipeline
 
 
 def execute_scan_job(scan_id: str, project_path: str, auto_repair: bool = True) -> None:
-    """Background worker that executes the SecureGate pipeline and updates SQLite."""
+    """Background worker that executes the DrSQL pipeline and updates SQLite."""
     db = SessionLocal()
     try:
         scan = db.query(ScanRecord).filter(ScanRecord.id == scan_id).first()
@@ -63,7 +63,7 @@ def load_all_reports() -> List[SecurityReport]:
     reports: List[SecurityReport] = []
     if not settings.reports_dir.exists():
         return reports
-    for p in sorted(settings.reports_dir.glob("SG-RPT-*.json"), reverse=True):
+    for p in sorted(settings.reports_dir.glob("DRSQL-RPT-*.json"), reverse=True):
         try:
             reports.append(SecurityReport.model_validate(json.loads(p.read_text(encoding="utf-8"))))
         except Exception:

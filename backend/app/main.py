@@ -13,8 +13,8 @@ async def lifespan(app: FastAPI):
 
 
 app = FastAPI(
-    title="SecureGate AI Platform API",
-    description="REST API for SecureGate AI DevSecOps Dashboard",
+    title="DrSQL Platform API",
+    description="REST API for DrSQL SQL Injection Analysis & Prevention Dashboard",
     version="0.1.0",
     lifespan=lifespan,
 )
@@ -32,4 +32,4 @@ app.include_router(api_router)
 
 @app.get("/health")
 def health():
-    return {"status": "ok", "service": "securegate-ai-backend"}
+    return {"status": "ok", "service": "drsql-backend"}

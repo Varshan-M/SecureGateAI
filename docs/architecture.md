@@ -1,13 +1,13 @@
-# SecureGate AI Architecture
+# DrSQL Architecture
 
 ```text
 Developer Terminal / React Dashboard (Port 5173)
         │
-        ├──▶ Typer + Rich CLI (`securegate`)
+        ├──▶ Typer + Rich CLI (`drsql`)
         └──▶ FastAPI Platform API (Port 8000, SQLite)
                     │
                     ▼
-          securegate_engine.pipeline
+          drsql_engine.pipeline
           ├── 1. Project Analyzer & GitManager (GitPython, read-only)
           ├── 2. Detection Engine (Semgrep / Built-in AST SAST / pip-audit / Gitleaks / ZAP)
           ├── 3. AI Repair Agent (Gemini API → RepairPlan → PatchManager + Backups)
@@ -15,4 +15,4 @@ Developer Terminal / React Dashboard (Port 5173)
           └── 5. Report Generator (JSON + ReportLab PDF in ./reports/)
 ```
 
-The `demo-ecommerce/` application runs independently on FastAPI (Port 8001) + React (Port 5174) with its own SQLite database.
+The target vulnerable storefront (`../website/`) runs independently on FastAPI (Port 8001) + React (Port 5174) with its own SQLite database.

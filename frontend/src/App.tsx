@@ -59,7 +59,7 @@ export default function App() {
   const [tab, setTab] = useState<Tab>('dashboard');
   const [summary, setSummary] = useState<any>(null);
   const [reports, setReports] = useState<any[]>([]);
-  const [projectPath, setProjectPath] = useState('./demo-ecommerce');
+  const [projectPath, setProjectPath] = useState('../website');
   const [scanId, setScanId] = useState<string | null>(null);
   const [scanProgress, setScanProgress] = useState<string>('');
   const [sevFilter, setSevFilter] = useState('');
@@ -104,7 +104,7 @@ export default function App() {
     try {
       const res = await api.post('/scans/start', { project_path: projectPath, auto_repair: autoRepair });
       setScanId(res.data.scan_id);
-      setScanProgress('Initializing SecureGate AI...');
+      setScanProgress('Initializing DrSQL...');
     } catch (err: any) {
       setScanProgress(err?.response?.data?.detail || 'Failed to start scan');
     }
@@ -130,8 +130,8 @@ export default function App() {
             <ShieldCheck className="w-5 h-5" />
           </div>
           <div>
-            <h1 className="font-bold text-base tracking-tight">SecureGate AI</h1>
-            <p className="text-[11px] text-slate-400">Autonomous DevSecOps</p>
+            <h1 className="font-bold text-base tracking-tight">DrSQL</h1>
+            <p className="text-[11px] text-slate-400">SQLi Analysis & Prevention</p>
           </div>
         </div>
 
@@ -175,7 +175,7 @@ export default function App() {
             <input
               value={projectPath}
               onChange={(e) => setProjectPath(e.target.value)}
-              placeholder="Project directory path (e.g. ./demo-ecommerce)"
+              placeholder="Project directory path (e.g. ../website)"
               className="flex-1 bg-[#090d16] border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500"
             />
             <button

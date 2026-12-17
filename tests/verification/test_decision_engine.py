@@ -1,15 +1,15 @@
-from securegate_engine.models.vulnerability import (
+from drsql_engine.models.vulnerability import (
     ScannerExecutionStatus,
     Severity,
     VerificationDecision,
     VulnerabilityFinding,
 )
-from securegate_engine.verification.decision_engine import evaluate_verification
+from drsql_engine.verification.decision_engine import evaluate_verification
 
 
 def test_decision_verified_when_all_clean():
     statuses = [
-        ScannerExecutionStatus(scanner="SecureGate-SAST", available=True, executed=True, success=True)
+        ScannerExecutionStatus(scanner="DrSQL-SAST", available=True, executed=True, success=True)
     ]
     res = evaluate_verification(
         syntax_valid=True,
@@ -29,13 +29,13 @@ def test_decision_verified_when_all_clean():
 def test_decision_failed_when_high_finding_remains():
     remaining = [
         VulnerabilityFinding(
-            id="SG-001",
+            id="DRSQL-001",
             type="SQL Injection",
             severity=Severity.HIGH,
             file="app.py",
             line=10,
             description="SQLi",
-            scanner="SecureGate-SAST",
+            scanner="DrSQL-SAST",
         )
     ]
     res = evaluate_verification(

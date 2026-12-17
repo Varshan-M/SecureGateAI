@@ -14,11 +14,11 @@ from backend.app.services.scan_service import (
     load_all_reports,
     load_report_by_id,
 )
-from securegate_engine.analyzer.project_analyzer import validate_project_directory
-from securegate_engine.config.settings import get_settings
-from securegate_engine.verification.verification_engine import run_verification
+from drsql_engine.analyzer.project_analyzer import validate_project_directory
+from drsql_engine.config.settings import get_settings
+from drsql_engine.verification.verification_engine import run_verification
 
-router = APIRouter(prefix="/api", tags=["SecureGate API"])
+router = APIRouter(prefix="/api", tags=["DrSQL API"])
 
 
 class ProjectRegisterRequest(BaseModel):
@@ -108,7 +108,7 @@ def start_scan(payload: ScanStartRequest, background_tasks: BackgroundTasks, db:
         project_id=proj.id,
         mode="scan" if payload.auto_repair else "audit",
         status="running",
-        progress_message="Initializing SecureGate AI...",
+        progress_message="Initializing DrSQL...",
     )
     db.add(scan)
     db.commit()

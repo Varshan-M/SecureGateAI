@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "securegate-ai"
+name = "drsql"
 version = "0.1.0"
-description = "Autonomous Vulnerability Detection, Intelligent Code Repair & Security Verification System"
+description = "DrSQL — SQL Injection Analysis, Autonomous AI Repair & Security Verification System"
 requires-python = ">=3.11"
 dependencies = [
     "fastapi>=0.115.0",
@@ -23,7 +23,7 @@ dependencies = [
 ]
 
 [project.scripts]
-securegate = "securegate_engine.cli.main:app"
+drsql = "drsql_engine.cli.main:app"
 
 [tool.setuptools.packages.find]
-include = ["securegate_engine*", "backend*"]
+include = ["drsql_engine*", "backend*"]

@@ -1,31 +1,38 @@
 # End-to-End Demonstration Guide
 
-1. **Start Demo E-Commerce Backend & Frontend**:
+1. **Reset Vulnerable Website (from `CS/`):**
    ```powershell
-   cd demo-ecommerce\backend
-   ..\..\.venv\Scripts\uvicorn.exe main:app --port 8001
+   .\reset_demo.ps1
+   ```
+2. **Start Target Website Backend & Frontend (`website/`):**
+   ```powershell
+   cd website\backend
+   ..\..\DrSQL\.venv\Scripts\uvicorn.exe main:app --port 8001 --reload
    ```
    In a second terminal:
    ```powershell
-   cd demo-ecommerce\frontend
+   cd website\frontend
    npm run dev
    ```
-2. **Start SecureGate AI Backend & Dashboard**:
+3. **Start DrSQL Backend & Dashboard (`DrSQL/`):**
    ```powershell
+   cd DrSQL
    .\.venv\Scripts\uvicorn.exe backend.app.main:app --port 8000
    ```
    In a second terminal:
    ```powershell
-   cd frontend
+   cd DrSQL\frontend
    npm run dev
    ```
-3. **Run Audit Only**:
+4. **Run Audit Only:**
    ```powershell
-   .\.venv\Scripts\securegate.exe audit ./demo-ecommerce
+   cd DrSQL
+   .\.venv\Scripts\drsql.exe audit ..\website
    ```
-4. **Run Autonomous Scan, Repair & Verification**:
+5. **Run Autonomous Scan, Repair & Verification:**
    ```powershell
-   .\.venv\Scripts\securegate.exe scan ./demo-ecommerce
+   cd DrSQL
+   .\.venv\Scripts\drsql.exe scan ..\website
    ```
-5. **Inspect Dashboard & Reports**:
+6. **Inspect Dashboard & Reports:**
    Open `http://localhost:5173` to view severity charts, vulnerability statuses, AI repair diffs, verification results, and download PDF/JSON reports.

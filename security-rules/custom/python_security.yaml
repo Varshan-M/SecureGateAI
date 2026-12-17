@@ -1,5 +1,5 @@
 rules:
-  - id: securegate-python-sqli-concat
+  - id: drsql-python-sqli-concat
     patterns:
       - pattern-either:
           - pattern: $CONN.execute("..." + $VAR + ...)
@@ -11,7 +11,7 @@ rules:
       cwe: "CWE-89"
       category: "SQL Injection"
 
-  - id: securegate-python-xss-htmlresponse
+  - id: drsql-python-xss-htmlresponse
     pattern: HTMLResponse(content=f"...{$VAR}...")
     message: "Potential Reflected XSS: unescaped user input interpolated into HTMLResponse."
     severity: ERROR
@@ -20,7 +20,7 @@ rules:
       cwe: "CWE-79"
       category: "Cross-Site Scripting (XSS)"
 
-  - id: securegate-python-insecure-cors
+  - id: drsql-python-insecure-cors
     pattern: CORS_ALLOW_ORIGINS = ["*"]
     message: "Insecure CORS configuration: wildcard origin '*' allows any domain."
     severity: WARNING
